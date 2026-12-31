@@ -26,16 +26,4 @@ void count_points_in_each_half_plane() {
     (void)result;
 }
 
-void compute_stirling_second_kind() {
-    const int n = 10, k = 4;
-    long long s[n + 1][k + 1] = {};
-    s[0][0] = 1;
-    for (int i = 1; i <= n; ++i) {
-        for (int j = 1; j <= k && j <= i; ++j) {
-            s[i][j] = j * s[i - 1][j] + s[i - 1][j - 1];
-        }
-    }
-    (void)s[n][k];
-}
-
 }
