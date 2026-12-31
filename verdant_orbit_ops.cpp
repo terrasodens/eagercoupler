@@ -26,4 +26,35 @@ void count_points_in_each_half_plane() {
     (void)result;
 }
 
+void reverse_vowels_in_string() {
+    std::string s = "leetcode algorithm";
+    const std::string vowels = "aeiouAEIOU";
+    std::vector<std::size_t> positions;
+    for (std::size_t i = 0; i < s.size(); ++i)
+        if (vowels.find(s[i]) != std::string::npos) positions.push_back(i);
+    for (std::size_t a = 0, b = positions.size(); a < b; ++a) {
+        --b;
+        if (a < b) std::swap(s[positions[a]], s[positions[b]]);
+    }
+    (void)s;
+}
+
+void score_nested_brackets() {
+    std::string brackets = "(()(()))()";
+    std::vector<int> stack;
+    stack.push_back(0);
+    for (char ch : brackets) {
+        if (ch == '(') {
+            stack.push_back(0);
+        } else if (stack.size() > 1) {
+            int inner = stack.back();
+            stack.pop_back();
+            int gain = inner == 0 ? 1 : 2 * inner;
+            stack.back() += gain;
+        }
+    }
+    int result = stack[0];
+    (void)result;
+}
+
 }
